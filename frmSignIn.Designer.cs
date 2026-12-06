@@ -95,6 +95,7 @@
             btnOk.TabIndex = 2;
             btnOk.Text = "Ok";
             btnOk.UseVisualStyleBackColor = false;
+            btnOk.Click += btnOk_Click;
             // 
             // pbPipes
             // 
