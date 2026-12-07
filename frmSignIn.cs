@@ -12,6 +12,7 @@ public partial class frmSignIn : Form
 
     private void btnOk_Click(object sender, EventArgs e)
     {
+        return;
         string username = "default";
         string password = "default";
         string connectionString = @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\Jan\toplana2027.accdb;";
@@ -22,9 +23,6 @@ public partial class frmSignIn : Form
         {
             using (OleDbCommand command = new OleDbCommand(query, connection))
             {
-                // OleDb uses positional '?' placeholders rather than named parameters
-                //command.Parameters.AddWithValue("?", "Sales");
-
                 try
                 {
                     connection.Open();
@@ -42,7 +40,7 @@ public partial class frmSignIn : Form
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"Error: {ex.Message}");
+                    Debug.Write($"Error: {ex.Message}");
                 }
             }
         }
