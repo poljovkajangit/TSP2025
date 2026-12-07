@@ -55,6 +55,7 @@ namespace TSP2025.UserControls
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public DateTime SelectedDate
         {
             get => _Date;

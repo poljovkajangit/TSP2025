@@ -1,4 +1,7 @@
-﻿namespace TSP2025;
+﻿using System.Data.OleDb;
+using System.Diagnostics;
+
+namespace TSP2025;
 
 public partial class frmSignIn : Form
 {
@@ -9,18 +12,18 @@ public partial class frmSignIn : Form
 
     private void btnOk_Click(object sender, EventArgs e)
     {
-        // Use ACE.OLEDB.12.0 or 16.0 for .accdb (and .mdb) files
         string username = "default";
         string password = "default";
-        string connectionString = @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\path\to\your\database.accdb;";
-        string query = $"SELECT 1 FROM Users WHERE Username={username} and Password={password}";
+        string connectionString = @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\Jan\toplana2027.accdb;";
+        //string query = $"SELECT 1 FROM Users WHERE Username={username} and Password={password}";
+        string query = $"SELECT * FROM Users;";
 
         using (var connection = new OleDbConnection(connectionString))
         {
             using (OleDbCommand command = new OleDbCommand(query, connection))
             {
                 // OleDb uses positional '?' placeholders rather than named parameters
-                command.Parameters.AddWithValue("?", "Sales");
+                //command.Parameters.AddWithValue("?", "Sales");
 
                 try
                 {
@@ -33,7 +36,7 @@ public partial class frmSignIn : Form
                             string firstName = reader["FirstName"].ToString();
                             string lastName = reader["LastName"].ToString();
 
-                            Console.WriteLine($"{id}: {firstName} {lastName}");
+                            Debug.Write($"{id}: {firstName} {lastName}");
                         }
                     }
                 }
